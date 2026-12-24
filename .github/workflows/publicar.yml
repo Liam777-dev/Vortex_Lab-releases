@@ -1,0 +1,21 @@
+name: Publicar Vortex Lab
+on:
+  push:
+    paths: ['.github/workflows/publicar.yml']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Juntar y comprobar
+        run: |
+          cat partes/VortexLab-Setup-1.0.0.exe.part* > VortexLab-Setup-1.0.0.exe
+          echo "b9316d639326fdc8b5a271eb0ae66c632263261c1230463280c92d91a6a9a9e9  VortexLab-Setup-1.0.0.exe" | sha256sum -c
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' 'Primera version de Vortex Lab para Windows 10 y 11 (64 bits).' '' '- Programa y simula Arduino Uno y Raspberry Pi Pico / Pico W.' '- Te dice en espanol que esta mal en el codigo y en los cables.' '- Reconoce la placa por USB, sube programas e instala librerias.' '' 'La subida a placas reales es nueva: si algo falla, avisa en Discord.' '' 'Descarga VortexLab-Setup-1.0.0.exe y abrelo. Hecho por Liam_uwu777.' > notas.md
+          gh release create v1.0.0 VortexLab-Setup-1.0.0.exe --repo "$GITHUB_REPOSITORY" --title "Vortex Lab 1.0.0" --notes-file notas.md --latest
